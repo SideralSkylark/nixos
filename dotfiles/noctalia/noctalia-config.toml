@@ -11,9 +11,6 @@ widget_spacing = 14
 [battery]
 warning_threshold = 15
 
-[control_center]
-show_session_button = false
-
 [desktop_widgets]
 enabled = false
 schema_version = 2
@@ -34,9 +31,6 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     placement_width = 1920.0
     rotation = 0.0
     type = "clock"
-
-[hot_corners.top_left]
-action = "launcher"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -59,6 +53,11 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 [location]
 address = "Maputo, Mozambique"
 
+[lockscreen]
+blur_intensity = 0.0
+tint_intensity = 0.0
+transition = [ "crt" ]
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -70,7 +69,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 196.0
+    box_height = 229.0
     box_width = 810.0
     cx = 640.0
     cy = 601.5
@@ -92,6 +91,8 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -119,6 +120,8 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -129,7 +132,6 @@ corner_radius_scale = 0.0
 font_family = "Noto Sans"
 polkit_agent = true
 popup_shadows = false
-settings_show_advanced = false
 
     [shell.animation]
     enabled = false
@@ -141,9 +143,6 @@ settings_show_advanced = false
 
         [shell.launcher.providers.calculator]
         prefix = ""
-
-        [shell.launcher.providers.session]
-        global = false
 
     [shell.panel]
     borders = false
@@ -165,14 +164,14 @@ builtin = "Gruvbox"
 community_palette = "Everforest"
 mode = "auto"
 source = "builtin"
-wallpaper_scheme = "m3-rainbow"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "gtk3", "gtk4", "hyprland", "qt" ]
+    builtin_ids = [ "alacritty", "gtk3", "gtk4", "mango", "qt" ]
 
 [wallpaper]
 directory = "/home/skylark/Pictures/Wallpapers"
-transition = [ "fade" ]
+transition = [ "crt" ]
 
     [wallpaper.default]
     path = "/home/skylark/Pictures/Wallpapers/pixel-prairie.jpg"
@@ -185,7 +184,7 @@ transition = [ "fade" ]
 
 [weather]
 effects = false
-refresh_minutes = 240
+refresh_minutes = 120
 
 [widget.bluetooth]
 hide_when_no_connected_device = true
@@ -200,13 +199,11 @@ glyph = "chevron-down"
 
 [widget.media]
 art_size = 22
+hide_album_art = true
 hide_when_no_media = true
-
-[widget.network]
-scale = 0.94999999999999996
+max_length = 218
 
 [widget.workspaces]
 anchor = true
 scale = 1.1500000000000001
-separator = ""
 style = "minimal"
