@@ -201,7 +201,7 @@ glyph = "chevron-down"
 art_size = 22
 hide_album_art = true
 hide_when_no_media = true
-max_length = 218
+max_length = 60
 
 [widget.workspaces]
 anchor = true
