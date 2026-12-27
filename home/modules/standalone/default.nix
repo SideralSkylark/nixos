@@ -4,13 +4,16 @@
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
-    nodejs_24
-    jdk25
     google-java-format
     lazygit
     tmux
     obsidian
   ];
+
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk25;
+  };
 
   programs.gh.enable = true;
 
@@ -18,21 +21,6 @@
     enable = true;
     nix-direnv.enable = true;
   };
-
-  home.sessionVariables = {
-    JAVA_HOME = "$HOME/Apps/android-studio/jbr";
-    ANDROID_HOME = "$HOME/Android/Sdk";
-    NDK_HOME = "$HOME/Android/Sdk/ndk/30.0.14904198";
-  };
-
-  home.sessionPath = [
-    "$HOME/.local/share/vite-plus/bin"
-    "$HOME/.local/bin"
-    "$HOME/.cargo/bin"
-    "$HOME/.npm-global/bin"
-    "$HOME/Apps/android-studio/jbr/bin"
-    "$HOME/Android/Sdk/ndk/30.0.14904198/toolchains/llvm/prebuilt/linux-x86_64/bin"
-  ];
 
   # Fedora owns ~/.bashrc, which sources everything in ~/.bashrc.d
   home.file.".bashrc.d/nix.sh".text = ''
@@ -52,10 +40,6 @@
       eval "$(zoxide init bash)"
 
       alias impactor="flatpak run dev.khcrysalis.PlumeImpactor"
-
-      if [ -f "$HOME/.config/vite-plus/env" ]; then
-        . "$HOME/.config/vite-plus/env"
-      fi
     fi
   '';
 
