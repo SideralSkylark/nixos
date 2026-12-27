@@ -25,7 +25,6 @@
   };
   outputs =
     {
-      self,
       nixpkgs,
       home-manager,
       nixvim,
@@ -35,10 +34,7 @@
     let
       system = "x86_64-linux";
       mkHost =
-        {
-          hostPath,
-          hmModules ? [ ],
-        }:
+        hostPath:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs; };
@@ -50,15 +46,17 @@
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
-                users.skylark =
-                  { ... }:
-                  {
-                    imports = [ ./home/skylark.nix ] ++ hmModules;
-                  };
                 backupFileExtension = "backup";
                 extraSpecialArgs = {
                   inherit nixvim noctalia;
-		  host = "nixos";
+                  host = "nixos";
+                };
+                users.skylark = {
+                  imports = [
+                    ./home/skylark.nix
+                    ./home/modules/desktop
+                    ./home/modules/nixvim
+                  ];
                 };
               };
             }
@@ -68,21 +66,10 @@
     {
       # -------- NixOS machines --------
       nixosConfigurations = {
-        laptop = mkHost {
-          hostPath = ./hosts/laptop/configuration.nix;
-          hmModules = [
-            ./home/modules/noctalia/default.nix
-            ./home/modules/nixvim
-          ];
-        };
-        nixos = mkHost {
-          hostPath = ./hosts/nixos/configuration.nix;
-          hmModules = [
-            ./home/modules/noctalia/default.nix
-            ./home/modules/nixvim
-          ];
-        };
+        laptop = mkHost ./hosts/laptop/configuration.nix;
+        nixos = mkHost ./hosts/nixos/configuration.nix;
       };
+
       # -------- Fedora / Standalone HM --------
       homeConfigurations = {
         skylark = home-manager.lib.homeManagerConfiguration {
@@ -93,12 +80,12 @@
           modules = [
             ./home/skylark.nix
             ./home/modules/standalone
-            ./home/modules/noctalia
+            ./home/modules/desktop
             ./home/modules/nixvim
           ];
           extraSpecialArgs = {
             inherit nixvim;
- 	    host = "fedora";
+            host = "fedora";
           };
         };
       };

@@ -14,13 +14,31 @@ Hosts select from reusable roles to ensure lean installations:
 - **printing**: CUPS with HP/Epson drivers and SANE scanning.
 
 ### User Layers (`home/`)
-Modular Home Manager environment:
-- **Core**: Fundamental CLI tools, Git, Starship, and XDG directories.
-- **Noctalia**: Unified Wayland shell layer — bar, notifications, launcher, and session controls in one cohesive package, replacing the old Waybar/Dunst/Fuzzel stack.
-- **Compositor**: MangoWM configuration, window management, keybindings, and desktop behaviour.
-- **Nixvim**: Modular Neovim configuration via `nixvim`.
-- **Standalone**: Desktop-agnostic tools for non-NixOS systems.
+- **Core** (`skylark.nix`): CLI tools, Git, Starship, theming and XDG directories.
+- **Desktop**: MangoWM, Alacritty and mpv configuration.
+- **Nixvim**: Modular Neovim configuration.
+- **Standalone**: Fedora-only tools and shell integration.
 
+### Standalone Home Manager (Fedora)
+
+Home Manager leaves `~/.bashrc` alone and adds `~/.bashrc.d/nix.sh`.
+System services and Thunar come from Fedora:
+
+```bash
+sudo dnf install dconf greetd thunar thunar-archive-plugin thunar-volman \
+  engrampa gvfs gvfs-mtp tumbler ffmpegthumbnailer 7zip zip unzip unar
+sudo systemctl enable --force greetd
+sudo systemctl set-default graphical.target
+```
+
+First run, then later switches:
+
+```bash
+nix run home-manager -- switch --flake .#skylark
+home-manager switch --flake .#skylark
+```
+
+Run the GPU setup command that Home Manager prints, if it asks.
 ---
 
 ## Key Features
