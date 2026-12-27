@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, host, ... }:
 
 {
   home.username = "skylark";
@@ -85,16 +85,11 @@
     imv # image viewer
   ];
 
-  programs.bash = {
-    enable = true;
-    sessionVariables = {
+  programs.bash.enable = host == "nixos"; 
+    home.sessionVariables = {
       VISUAL = "nvim";
       EDITOR = "nvim";
     };
-    initExtra = ''
-      set -o vi
-    '';
-  };
 
   programs.starship = {
     enable = true;

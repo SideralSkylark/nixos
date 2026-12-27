@@ -10,6 +10,32 @@
     obsidian
   ];
 
+  programs.home-manager.enable = true;
+
+  home.file.".bashrc.d/nix.sh".text = ''
+    if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
+      . "$HOME/.nix-profile/etc/profile.d/nix.sh"
+    fi
+
+    if [ -e "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
+      . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+    fi
+
+    if [[ $- == *i* ]]; then
+      set -o vi
+      bind -m vi-insert 'Control-l: clear-screen'
+      eval "$(starship init bash)"
+      eval "$(direnv hook bash)"
+      eval "$(zoxide init bash)"
+
+      alias impactor="flatpak run dev.khcrysalis.PlumeImpactor"
+
+      if [ -f "$HOME/.config/vite-plus/env" ]; then
+        . "$HOME/.config/vite-plus/env"
+      fi
+    fi
+  '';
+
   programs.gh.enable = true;
 
   programs.direnv = {

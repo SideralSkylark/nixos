@@ -58,6 +58,7 @@
                 backupFileExtension = "backup";
                 extraSpecialArgs = {
                   inherit nixvim noctalia;
+		  host = "nixos";
                 };
               };
             }
@@ -97,6 +98,7 @@
           ];
           extraSpecialArgs = {
             inherit nixvim;
+ 	    host = "fedora";
           };
         };
       };
